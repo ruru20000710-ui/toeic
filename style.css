@@ -81,6 +81,8 @@ main{padding-block:18px 24px}
 .wfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--ln);margin-top:10px}
 
 /* grammar */
+.gram+.gram{margin-top:18px}
+.gl{margin:0;padding-left:22px}
 .gram{border:2px solid var(--ink);border-radius:18px;overflow:hidden}
 .gram .h{background:var(--em);color:#fff;padding:18px 20px}
 .gram .h h2{font-size:26px}

@@ -81,6 +81,25 @@ ansdist = Counter(q['ans'] for d in days for q in d['qs'] if q['part']!=2)
 print('days', len(days), 'words', sum(seen.values()), 'answer positions', dict(ansdist))
 if err: print('\n'.join(err)); sys.exit(1)
 
+# ---- merge every LESSONS_PER_DAY lessons into one study day (30 words, 3 grammar topics) ----
+# Question ids keep the lesson number (L4q3), so saved progress survives.
+LESSONS_PER_DAY = 3
+if len(days) % LESSONS_PER_DAY:
+    print(f'{len(days)} lessons: not a multiple of {LESSONS_PER_DAY}'); sys.exit(1)
+lessons, days = days, []
+for s in range(0, len(lessons), LESSONS_PER_DAY):
+    grp = lessons[s:s+LESSONS_PER_DAY]; qs = []
+    for l in grp:
+        pre = 'L%d' % l['n']
+        for p in l['passages']: p['id'] = pre + p['id']
+        for q in l['qs']:
+            q['id'] = pre + q['id']
+            if q['pid']: q['pid'] = pre + q['pid']
+        qs += l['qs']
+    qs.sort(key=lambda q: q['part'])  # stable: lesson order is kept within a part
+    days.append(dict(n=len(days)+1, grammar=[l['grammar'] for l in grp], words=[w for l in grp for w in l['words']],
+                     passages=[p for l in grp for p in l['passages']], qs=qs))
+
 # ---- write in 30-day files ----
 files = []
 for s in range(0, len(days), 30):

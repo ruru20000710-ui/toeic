@@ -23,7 +23,19 @@ function load() {
   let p = {};
   try { p = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
   if (!p.start) p.start = TODAY;
+  return migrate(p);
+}
+/* plan 2: one day = 3 old lessons. Old day n, question qK -> day ceil(n/3), question LnqK. */
+function migrate(p) {
   p.prog = p.prog || {};
+  if (p.plan === 2) return p;
+  const out = {};
+  for (const [n, o] of Object.entries(p.prog)) {
+    const t = out[Math.ceil(n / 3)] || (out[Math.ceil(n / 3)] = { answers: {}, known: [] });
+    for (const [id, r] of Object.entries(o.answers || {})) t.answers['L' + n + id] = r;
+    t.known = [...new Set([...t.known, ...(o.known || [])])];
+  }
+  p.prog = out; p.plan = 2;
   return p;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { S.msg = '這個瀏覽器無法儲存進度（可能是私密瀏覽模式）。'; } }
@@ -31,6 +43,7 @@ const prog = n => P.prog[n] || (P.prog[n] = { answers: {}, known: [] });
 const dateOf = n => addD(P.start, n - 1);
 const todayN = () => diffD(P.start, TODAY) + 1;
 const day = n => S.bank[n - 1];
+const gTitles = d => d.grammar.map(g => g.title.replace(/（.*?）/g, '').trim());
 
 /* ---------- speech ---------- */
 let voice = null;
@@ -96,7 +109,7 @@ function render() {
   if (!S.bank.length) h = '<p class="note">題庫載入失敗，請檢查網路後重新整理。</p>';
   else if (S.view === 'today') h = vToday();
   else if (S.view === 'words') h = vWords(S.n);
-  else if (S.view === 'grammar') h = gram(day(S.n).grammar, 'Day ' + S.n + ' 文法課', true);
+  else if (S.view === 'grammar') h = grams(S.n, '文法課', true);
   else if (S.view === 'quiz') h = vQuiz(S.n);
   else if (S.view === 'preview') h = vPreview();
   else if (S.view === 'review') h = vReview();
@@ -112,14 +125,14 @@ function vToday() {
   }
   const n = S.n, d = day(n), st = dayStats(n), kn = prog(n).known.length, isT = n === unlocked();
   const left = S.bank.length - unlocked();
-  return `<section class="hero"><div class="a"><div class="day">Day ${n}・${esc(fmtD(dateOf(n)))}</div><h2>${esc(d.grammar.title)}</h2><p>${esc(d.grammar.summary)}</p>
+  return `<section class="hero"><div class="a"><div class="day">Day ${n}・${esc(fmtD(dateOf(n)))}</div><h2>${d.words.length} 個單字・${d.grammar.length} 個文法</h2><ol class="gl">${gTitles(d).map(t => `<li>${esc(t)}</li>`).join('')}</ol>
   <div class="acts"><button class="btn" data-act="tab" data-v="quiz">${st.a < st.t ? (st.a ? '繼續作答' : '開始做題') : '查看詳解'}</button><button class="btn alt" data-act="tab" data-v="words">背單字</button></div></div>
   <div class="b"><div class="stat"><span class="big">${st.a}/${st.t}</span><small>題已作答</small></div><div class="stat"><span class="big">${pct(st.c, st.a)}%</span><small>正確率</small></div><div class="stat"><span class="big">${kn}/${d.words.length}</span><small>單字熟記</small></div></div></section>
   <section class="sec"><h3>${isT ? '今天的學習' : '這一天的內容'}</h3><div class="tiles">
   <button class="tile" data-act="tab" data-v="words"><span><b>${d.words.length} 個單字</b><span>${esc(d.words.slice(0, 4).map(w => w.w).join('・'))}…</span></span><i>›</i></button>
-  <button class="tile" data-act="tab" data-v="grammar"><span><b>文法課</b><span>${esc(d.grammar.title)}</span></span><i>›</i></button>
+  <button class="tile" data-act="tab" data-v="grammar"><span><b>${d.grammar.length} 個文法</b><span>${esc(gTitles(d).join('／'))}</span></span><i>›</i></button>
   <button class="tile" data-act="tab" data-v="quiz"><span><b>${st.t} 題模擬題</b><span>${esc([...new Set(d.qs.map(q => 'Part ' + q.part))].join('・'))}，全部附詳解</span></span><i>›</i></button>
-  <button class="tile" data-act="tab" data-v="preview"><span><b>預習明天</b><span>${unlocked() < S.bank.length ? esc(day(unlocked() + 1).grammar.title) : '題庫已到最後一天'}</span></span><i>›</i></button></div>
+  <button class="tile" data-act="tab" data-v="preview"><span><b>預習明天</b><span>${unlocked() < S.bank.length ? esc(gTitles(day(unlocked() + 1)).join('／')) : '題庫已到最後一天'}</span></span><i>›</i></button></div>
   ${left <= 7 ? `<p class="msg">題庫還剩 ${left} 天。回到 Claude 的對話說「補題庫」，就會加上下一批。</p>` : ''}</section>`;
 }
 
@@ -134,8 +147,12 @@ function vWords(n) {
   return `<div class="row" style="justify-content:space-between"><h2 class="h2">Day ${n} 單字</h2><label class="chk"><input type="checkbox" data-act="hidezh" ${S.hideZh ? 'checked' : ''}>遮住中文</label></div>
   <div class="${S.hideZh ? 'hidezh' : ''}">${wordCards(day(n).words, n, new Set(prog(n).known))}</div>`;
 }
-function gram(g, label, quiz) {
-  return `<article class="gram"><div class="h"><div style="font-size:14px;opacity:.9">${esc(label)}</div><h2>${esc(g.title)}</h2></div><div class="bd"><p>${esc(g.summary)}</p>
+function grams(n, label, quiz) {
+  const gs = day(n).grammar;
+  return gs.map((g, i) => gram(g, `Day ${n} ${label} ${i + 1}/${gs.length}`, quiz && i === gs.length - 1, i)).join('');
+}
+function gram(g, label, quiz, i) {
+  return `<article class="gram" id="g${i}"><div class="h"><div style="font-size:14px;opacity:.9">${esc(label)}</div><h2>${esc(g.title)}</h2></div><div class="bd"><p>${esc(g.summary)}</p>
   <h3>規則重點</h3><ol>${g.points.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
   <h3>例句</h3>${g.examples.map(e => `<div class="exl"><b>${esc(e.en)}</b><br>${esc(e.zh)}</div>`).join('')}
   ${g.traps.length ? `<div class="trap"><b>多益陷阱</b>${g.traps.map(esc).join('<br>')}</div>` : ''}
@@ -185,14 +202,14 @@ function vPreview() {
   if (S.pv) {
     const n = S.pv, d = day(n);
     return `<div class="row" style="margin-bottom:14px"><button class="btn sm alt" data-act="pvback">‹ 預習清單</button><b>${esc(fmtD(dateOf(n)))}・Day ${n}</b></div>
-    ${gram(d.grammar, 'Day ' + n + ' 文法預習', false)}
+    ${grams(n, '文法預習', false)}
     <div class="row" style="justify-content:space-between;margin-top:24px"><h2 class="h2">預習單字</h2><label class="chk"><input type="checkbox" data-act="hidezh" ${S.hideZh ? 'checked' : ''}>遮住中文</label></div>
     <div class="${S.hideZh ? 'hidezh' : ''}">${wordCards(d.words, n, new Set(prog(n).known))}</div>
     <p class="note">測驗題會在 ${esc(fmtD(dateOf(n)))} 當天開放。</p>`;
   }
   const list = []; for (let n = base + 1; n <= Math.min(base + 30, S.bank.length); n++) list.push(n);
   return `<h2 class="h2">預習未來 30 天</h2><p class="note" style="margin-top:-6px">可以先看之後每一天的單字和文法課，測驗題到當天才開放。</p>
-  ${list.length ? list.map(n => `<button class="drow" data-act="pv" data-v="${n}"><span class="dt">${esc(short(dateOf(n)))}</span><span><b>Day ${n}・${esc(day(n).grammar.title)}</b><small>${esc(day(n).words.map(w => w.w).join('・'))}</small></span><span class="go">›</span></button>`).join('')
+  ${list.length ? list.map(n => `<button class="drow" data-act="pv" data-v="${n}"><span class="dt">${esc(short(dateOf(n)))}</span><span><b>Day ${n}・${esc(gTitles(day(n)).join('／'))}</b><small>${esc(day(n).words.map(w => w.w).join('・'))}</small></span><span class="go">›</span></button>`).join('')
     : '<p class="msg">題庫已經到最後一天了。回到 Claude 的對話說「補題庫」，就會加上下一批。</p>'}
   ${list.length && list.length < 30 ? `<p class="note">目前題庫只排到 ${esc(fmtD(dateOf(S.bank.length)))}，之後會再補。</p>` : ''}`;
 }
@@ -222,7 +239,7 @@ function drawResults() {
   const ns = []; for (let n = max; n >= 1; n--) ns.push(n);
   const dm = q ? q.match(/^day\s*(\d+)$/i) : null;
   const isDate = q && (dateMatch(q, TODAY) !== undefined);
-  const row = n => { const s = dayStats(n); return `<button class="drow" data-act="open" data-v="${n}"><span class="dt">${esc(short(dateOf(n)))}</span><span><b>Day ${n}・${esc(day(n).grammar.title)}</b><small>${esc(day(n).words.map(w => w.w).join('・'))}</small></span><span class="go">${s.a ? pct(s.c, s.a) + '%' : '›'}</span></button>`; };
+  const row = n => { const s = dayStats(n); return `<button class="drow" data-act="open" data-v="${n}"><span class="dt">${esc(short(dateOf(n)))}</span><span><b>Day ${n}・${esc(gTitles(day(n)).join('／'))}</b><small>${esc(day(n).words.map(w => w.w).join('・'))}</small></span><span class="go">${s.a ? pct(s.c, s.a) + '%' : '›'}</span></button>`; };
   if (!q || isDate || dm) {
     const list = dm ? ns.filter(n => n === +dm[1]) : isDate ? ns.filter(n => dateMatch(q, dateOf(n))) : ns;
     el.innerHTML = list.length ? list.map(row).join('') : '<p class="note">找不到這一天（只能搜尋今天以前的內容，之後的請看「預習」）。</p>';
@@ -233,8 +250,7 @@ function drawResults() {
   ns.forEach(n => {
     const d = day(n), dl = `<button class="btn sm alt" data-act="open" data-v="${n}">${esc(short(dateOf(n)))}・Day ${n}</button>`;
     if (f === 'all' || f === 'words') d.words.filter(w => has(w.w) || has(w.zh) || has(w.ex) || has(w.col)).forEach(w => { cnt++; out += `<div class="hit"><div class="k">單字</div><b>${hl(w.w, q)}</b> <span class="kk" style="font-size:15px">${esc(w.kk)}</span> ${esc(w.pos)} ${hl(w.zh, q)}<br><span class="note">${hl(w.ex, q)}</span><div class="row">${dl}<button class="btn sm" data-act="openv" data-n="${n}" data-v="words">看單字</button></div></div>`; });
-    const g = d.grammar;
-    if ((f === 'all' || f === 'grammar') && [g.title, g.summary, g.tag, ...g.points, ...g.traps, ...g.examples.map(e => e.en + e.zh)].some(has)) { cnt++; out += `<div class="hit"><div class="k">文法</div><b>${hl(g.title, q)}</b><br><span class="note">${hl([g.summary, ...g.points].find(has) || g.summary, q)}</span><div class="row">${dl}<button class="btn sm" data-act="openv" data-n="${n}" data-v="grammar">看文法課</button></div></div>`; }
+    d.grammar.forEach((g, i) => { if ((f === 'all' || f === 'grammar') && [g.title, g.summary, g.tag, ...g.points, ...g.traps, ...g.examples.map(e => e.en + e.zh)].some(has)) { cnt++; out += `<div class="hit"><div class="k">文法</div><b>${hl(g.title, q)}</b><br><span class="note">${hl([g.summary, ...g.points].find(has) || g.summary, q)}</span><div class="row">${dl}<button class="btn sm" data-act="openv" data-n="${n}" data-v="grammar" data-g="${i}">看文法課</button></div></div>`; } });
     if (f === 'all' || f === 'qs') d.qs.filter(x => [x.q, x.zh, x.exp, x.focus, ...x.opts].some(has)).forEach(x => { cnt++; out += `<div class="hit"><div class="k">${esc(PARTN[x.part])}</div>${hl(x.q, q)}<br><span class="note">考點：${hl(x.focus, q)}</span><div class="row">${dl}<button class="btn sm" data-act="openv" data-n="${n}" data-v="quiz">看題目與詳解</button></div></div>`; });
   });
   el.innerHTML = cnt ? `<p class="note">找到 ${cnt} 筆</p>` + out : '<p class="note">找不到相關內容，換個關鍵字試試。</p>';
@@ -275,7 +291,7 @@ document.addEventListener('click', e => {
   else if (a === 'endretry') { S.retry = null; render(); }
   else if (a === 'filter') { S.filter = b.dataset.v; render(); }
   else if (a === 'open') { S.n = +b.dataset.v; S.view = 'today'; S.retry = null; render(); scrollTo(0, 0); }
-  else if (a === 'openv') { S.n = +b.dataset.n; S.view = b.dataset.v; S.retry = null; render(); scrollTo(0, 0); }
+  else if (a === 'openv') { S.n = +b.dataset.n; S.view = b.dataset.v; S.retry = null; render(); scrollTo(0, 0); if (+b.dataset.g) $('#g' + b.dataset.g).scrollIntoView(); }
   else if (a === 'pv') { S.pv = +b.dataset.v; render(); scrollTo(0, 0); }
   else if (a === 'pvback') { S.pv = null; render(); scrollTo(0, 0); }
   else if (a === 'export') {
@@ -292,7 +308,7 @@ document.addEventListener('change', e => {
   else if (t.id === 'start' && t.value) { P.start = t.value; save(); S.n = unlocked(); render(); }
   else if (t.id === 'sd' && t.value) { S.q = t.value; S.filter = 'all'; const i = $('#sq'); if (i) i.value = t.value; drawResults(); }
   else if (t.id === 'imp' && t.files[0]) {
-    t.files[0].text().then(txt => { const o = JSON.parse(txt); const d = o && o.app === 'toeic700' ? o.data : null; if (!d || !d.start || !d.prog) throw 0; P = d; save(); S.n = unlocked(); S.msg = '已匯入備份。'; render(); })
+    t.files[0].text().then(txt => { const o = JSON.parse(txt); const d = o && o.app === 'toeic700' ? o.data : null; if (!d || !d.start || !d.prog) throw 0; P = migrate(d); save(); S.n = unlocked(); S.msg = '已匯入備份。'; render(); })
       .catch(() => { S.msg = '這個檔案不是正確的備份檔。'; render(); });
   }
 });
