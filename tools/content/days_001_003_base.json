@@ -1,0 +1,908 @@
+{
+ "CURR": [
+  [
+   "parts of speech",
+   "詞性判斷：名詞、形容詞、副詞的位置"
+  ],
+  [
+   "subject-verb agreement",
+   "主詞與動詞一致"
+  ],
+  [
+   "present perfect vs past",
+   "時態：現在完成式 vs 過去式"
+  ],
+  [
+   "passive voice",
+   "被動語態"
+  ],
+  [
+   "relative pronouns",
+   "關係代名詞 who / which / that / whose"
+  ],
+  [
+   "conjunction vs preposition",
+   "連接詞 vs 介系詞（although / despite）"
+  ],
+  [
+   "infinitives and gerunds",
+   "不定詞與動名詞"
+  ],
+  [
+   "comparatives and superlatives",
+   "比較級與最高級"
+  ],
+  [
+   "pronouns",
+   "代名詞：所有格、受格、反身代名詞"
+  ],
+  [
+   "participial adjectives",
+   "分詞形容詞 -ing / -ed"
+  ],
+  [
+   "prepositions of time",
+   "時間介系詞 by / until / in / on / at / within"
+  ],
+  [
+   "correlative conjunctions",
+   "對等連接詞 both…and / either…or / not only…but also"
+  ],
+  [
+   "future in time clauses",
+   "時間與條件子句用現在式表未來"
+  ],
+  [
+   "conditionals",
+   "if 條件句與假設語氣"
+  ],
+  [
+   "noun clauses",
+   "名詞子句 that / whether / what"
+  ],
+  [
+   "causative verbs",
+   "使役動詞 have / make / let / get"
+  ],
+  [
+   "quantifiers",
+   "數量詞 many / much / few / little / each / every"
+  ],
+  [
+   "adverb clause conjunctions",
+   "副詞子句連接詞 once / unless / provided that / as long as"
+  ],
+  [
+   "verb + preposition collocations",
+   "動詞與形容詞的慣用介系詞（comply with / responsible for）"
+  ],
+  [
+   "countable and uncountable nouns",
+   "可數與不可數名詞、冠詞"
+  ],
+  [
+   "compound nouns",
+   "複合名詞（safety regulations / customer satisfaction）"
+  ],
+  [
+   "transition words",
+   "轉折副詞 however / therefore / in addition（Part 6 必考）"
+  ],
+  [
+   "reduced relative clauses",
+   "簡化關係子句（分詞修飾名詞）"
+  ],
+  [
+   "participle clauses",
+   "分詞構句"
+  ],
+  [
+   "subjunctive after recommend",
+   "建議、要求動詞後的原形動詞（recommend that he be）"
+  ],
+  [
+   "inversion",
+   "倒裝句（Should you have any questions…）"
+  ],
+  [
+   "indirect questions",
+   "間接問句"
+  ],
+  [
+   "present perfect continuous",
+   "現在完成進行式"
+  ],
+  [
+   "it as dummy subject",
+   "虛主詞 It is … to / that"
+  ],
+  [
+   "prepositional phrases",
+   "商務常用介系詞片語（on behalf of / in accordance with）"
+  ],
+  [
+   "sentence insertion strategy",
+   "Part 6 句子插入題的解題策略"
+  ],
+  [
+   "question-response patterns",
+   "Part 2 應答題常見陷阱"
+  ]
+ ],
+ "BANK": [
+  {
+   "grammar": {
+    "tag": "parts of speech",
+    "title": "詞性判斷：名詞、形容詞、副詞的位置",
+    "summary": "這是 Part 5 出現最多的題型。四個選項長得很像、只差字尾時，看空格前後的字判斷需要哪種詞性，常常不用讀懂整句就能答對。",
+    "points": [
+     "冠詞（a / the）、所有格（our / the company's）、形容詞後面 → 填名詞",
+     "be 動詞或 seem / become / remain 後面，以及名詞前面 → 填形容詞",
+     "修飾動詞、形容詞或整個句子 → 填副詞（多半是 -ly）",
+     "助動詞（will / can / must / should）後面 → 填原形動詞",
+     "字尾提示：名詞 -tion / -ment / -ance / -ity；形容詞 -ive / -able / -ful / -ous；副詞 -ly"
+    ],
+    "examples": [
+     {
+      "en": "The new system significantly improved our efficiency.",
+      "zh": "新系統大幅提升了我們的效率。（副詞 significantly 修飾動詞；名詞 efficiency 接在所有格 our 後）"
+     },
+     {
+      "en": "The manager seemed confident about the proposal.",
+      "zh": "經理對這項提案似乎很有信心。（seem 後面接形容詞）"
+     }
+    ],
+    "traps": [
+     "-ly 結尾不一定是副詞：friendly、costly、timely、likely 都是形容詞。",
+     "名詞前面已經有形容詞時，空格仍然要填名詞，例如 a detailed ____ → report。"
+    ]
+   },
+   "words": [
+    {
+     "w": "revenue",
+     "pos": "n.",
+     "zh": "營收",
+     "ex": "Annual revenue rose by 8 percent last year.",
+     "exZh": "去年的年營收成長了 8%。",
+     "col": "generate revenue 創造營收",
+     "kk": "[ˋrɛvə͵nju]"
+    },
+    {
+     "w": "invoice",
+     "pos": "n.",
+     "zh": "請款單；發票",
+     "ex": "Please send the invoice to the accounting department.",
+     "exZh": "請把請款單寄給會計部。",
+     "col": "issue an invoice 開立請款單",
+     "kk": "[ˋɪnvɔɪs]"
+    },
+    {
+     "w": "deadline",
+     "pos": "n.",
+     "zh": "截止期限",
+     "ex": "We worked overtime to meet the deadline.",
+     "exZh": "我們加班趕上截止期限。",
+     "col": "meet / miss a deadline 趕上／錯過期限",
+     "kk": "[ˋdɛd͵laɪn]"
+    },
+    {
+     "w": "attend",
+     "pos": "v.",
+     "zh": "出席",
+     "ex": "All managers are required to attend the meeting.",
+     "exZh": "所有經理都必須出席會議。",
+     "col": "attend a conference 參加研討會",
+     "kk": "[əˋtɛnd]"
+    },
+    {
+     "w": "approximately",
+     "pos": "adv.",
+     "zh": "大約",
+     "ex": "The flight takes approximately three hours.",
+     "exZh": "這班飛機大約要飛三小時。",
+     "col": "approximately + 數字",
+     "kk": "[əˋprɑksəmɪtlɪ]"
+    },
+    {
+     "w": "mandatory",
+     "pos": "adj.",
+     "zh": "強制的；必須的",
+     "ex": "Safety training is mandatory for new staff.",
+     "exZh": "新進員工必須參加安全訓練。",
+     "col": "mandatory for + 人",
+     "kk": "[ˋmændə͵torɪ]"
+    },
+    {
+     "w": "reimburse",
+     "pos": "v.",
+     "zh": "核銷；退還（費用）",
+     "ex": "The company will reimburse you for travel expenses.",
+     "exZh": "公司會核銷你的差旅費。",
+     "col": "reimburse sb. for sth.",
+     "kk": "[͵riɪmˋbɝs]"
+    },
+    {
+     "w": "candidate",
+     "pos": "n.",
+     "zh": "應徵者；候選人",
+     "ex": "We interviewed five candidates for the position.",
+     "exZh": "我們為這個職缺面試了五位應徵者。",
+     "col": "a qualified candidate 合格人選",
+     "kk": "[ˋkændədet]"
+    }
+   ],
+   "passages": [
+    {
+     "id": "p1",
+     "part": 7,
+     "text": "To: All Staff\nFrom: Grace Huang, Accounting\nSubject: Expense reports\n\nPlease note that all expense reports for November must be submitted by December 5. Reports received after this date will be processed in January. Remember to attach the original receipt for every item over $25. If you have questions about which expenses can be reimbursed, please contact me at extension 214."
+    }
+   ],
+   "qs": [
+    {
+     "part": 2,
+     "q": "When is the deadline for the sales report?",
+     "opts": [
+      "It's due this Friday afternoon.",
+      "In the main conference room.",
+      "Yes, sales have been strong."
+     ],
+     "ans": 0,
+     "focus": "When 問句要回答時間",
+     "zh": "業績報告的截止期限是什麼時候？",
+     "exp": "When 問的是時間，(A)「這週五下午到期」直接回答了時間。",
+     "why": [
+      "✔ 回答時間，符合 When 問句。",
+      "✘ 回答地點，是 Where 問句的答案。",
+      "✘ 疑問詞問句不能用 Yes 回答，而且重複 sales 是常見的同字陷阱。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "The marketing team worked ____ to finish the campaign before the deadline.",
+     "opts": [
+      "efficient",
+      "efficiency",
+      "efficiently",
+      "more efficient"
+     ],
+     "ans": 2,
+     "focus": "副詞修飾動詞",
+     "zh": "行銷團隊很有效率地工作，在截止期限前完成了活動。",
+     "exp": "空格修飾動詞 worked，要用副詞 efficiently。",
+     "why": [
+      "✘ 形容詞不能修飾動詞。",
+      "✘ 名詞，這裡 worked 後面不接受詞。",
+      "✔ 副詞修飾動詞 worked。",
+      "✘ 比較級形容詞，詞性不對，句中也沒有比較對象。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "Attendance at the safety workshop is ____ for all newly hired employees.",
+     "opts": [
+      "mandatory",
+      "mandatorily",
+      "mandates",
+      "mandating"
+     ],
+     "ans": 0,
+     "focus": "be 動詞後面接形容詞",
+     "zh": "所有新進員工都必須出席安全講習。",
+     "exp": "be 動詞 is 後面需要形容詞當補語，mandatory 表示「強制的」。",
+     "why": [
+      "✔ 形容詞，當 is 的補語。",
+      "✘ 副詞不能單獨當 be 動詞的補語。",
+      "✘ 動詞第三人稱單數，不能接在 is 後面。",
+      "✘ 現在分詞會變成「主詞正在強制…」，語意不通。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "Mr. Lin will ____ employees for any travel expenses related to the conference.",
+     "opts": [
+      "reimburse",
+      "reimbursement",
+      "reimbursable",
+      "reimbursed"
+     ],
+     "ans": 0,
+     "focus": "助動詞後面接原形動詞",
+     "zh": "林先生會核銷員工因研討會產生的所有差旅費。",
+     "exp": "助動詞 will 後面一定接原形動詞，所以是 reimburse。",
+     "why": [
+      "✔ 原形動詞，接在 will 後面。",
+      "✘ 名詞，不能接在助動詞後面。",
+      "✘ 形容詞，will 後面缺少動詞。",
+      "✘ 過去式或過去分詞，不能直接接在 will 後面。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "The hiring committee has interviewed approximately twenty ____ for the sales manager position.",
+     "opts": [
+      "candidate",
+      "candidates",
+      "candidacy",
+      "candidly"
+     ],
+     "ans": 1,
+     "focus": "數字後面接複數名詞",
+     "zh": "招募委員會已經為業務經理職位面試了大約二十位應徵者。",
+     "exp": "twenty 是複數，後面要接複數名詞 candidates。",
+     "why": [
+      "✘ 單數名詞，和 twenty 不一致。",
+      "✔ 複數名詞，與 twenty 一致。",
+      "✘ candidacy 是「候選資格」，不可數，語意也不通。",
+      "✘ 副詞，不能當 interviewed 的受詞。"
+     ]
+    },
+    {
+     "part": 7,
+     "pid": "p1",
+     "q": "What is the purpose of the e-mail?",
+     "opts": [
+      "To announce a new accounting manager",
+      "To remind staff of a submission deadline",
+      "To explain a change in travel policy",
+      "To request receipts for a recent purchase"
+     ],
+     "ans": 1,
+     "focus": "主旨題：看第一句",
+     "zh": "這封電子郵件的目的是什麼？",
+     "exp": "第一句就說 11 月的費用報告必須在 12 月 5 日前繳交，目的是提醒繳交期限。",
+     "why": [
+      "✘ 沒有提到新經理。",
+      "✔ 提醒員工 12/5 前繳交報告。",
+      "✘ 沒有說差旅政策改變。",
+      "✘ 收據是附在報告裡，不是為了某次採購索取。"
+     ]
+    },
+    {
+     "part": 7,
+     "pid": "p1",
+     "q": "What must employees include for items over $25?",
+     "opts": [
+      "A manager's signature",
+      "An original receipt",
+      "A copy of the invoice",
+      "A travel itinerary"
+     ],
+     "ans": 1,
+     "focus": "細節題：找關鍵數字 $25",
+     "zh": "超過 25 美元的項目，員工必須附上什麼？",
+     "exp": "文中提到 attach the original receipt for every item over $25，要附收據正本。",
+     "why": [
+      "✘ 文中沒有提到主管簽名。",
+      "✔ 要附原始收據。",
+      "✘ 沒有提到請款單影本。",
+      "✘ 沒有提到行程表。"
+     ]
+    }
+   ]
+  },
+  {
+   "grammar": {
+    "tag": "subject-verb agreement",
+    "title": "主詞與動詞一致",
+    "summary": "多益很喜歡在主詞和動詞之間塞一長串修飾語，讓你看錯主詞。先找出真正的主詞，再決定動詞用單數還是複數。",
+    "points": [
+     "主詞是單數 → 動詞加 s、用 is / was / has；複數 → 原形、are / were / have",
+     "主詞後面的介系詞片語不影響動詞：The list of items is…",
+     "each / every / either / neither + 單數名詞 → 單數動詞",
+     "A number of + 複數名詞 → 複數動詞；The number of + 複數名詞 → 單數動詞",
+     "關係子句的動詞要跟著先行詞：employees who are…"
+    ],
+    "examples": [
+     {
+      "en": "The results of the survey are posted on the website.",
+      "zh": "調查結果已公布在網站上。（主詞是 results，不是 survey）"
+     },
+     {
+      "en": "Every applicant needs to submit a résumé.",
+      "zh": "每位應徵者都要繳交履歷。（every + 單數 → needs）"
+     }
+    ],
+    "traps": [
+     "不可數名詞（information、equipment、furniture）一律用單數動詞。",
+     "動名詞當主詞視為單數：Reviewing the contracts takes time."
+    ]
+   },
+   "words": [
+    {
+     "w": "postpone",
+     "pos": "v.",
+     "zh": "延期",
+     "ex": "The meeting was postponed until next week.",
+     "exZh": "會議延到下週。",
+     "col": "postpone + Ving / until + 時間",
+     "kk": "[postˋpon]"
+    },
+    {
+     "w": "inventory",
+     "pos": "n.",
+     "zh": "庫存；存貨清單",
+     "ex": "We check the inventory every Monday.",
+     "exZh": "我們每週一盤點庫存。",
+     "col": "take inventory 盤點",
+     "kk": "[ˋɪnvən͵torɪ]"
+    },
+    {
+     "w": "negotiate",
+     "pos": "v.",
+     "zh": "協商；談判",
+     "ex": "They negotiated a lower price with the supplier.",
+     "exZh": "他們和供應商談到了更低的價格。",
+     "col": "negotiate a contract 協商合約",
+     "kk": "[nɪˋgoʃɪ͵et]"
+    },
+    {
+     "w": "eligible",
+     "pos": "adj.",
+     "zh": "有資格的",
+     "ex": "Full-time staff are eligible for paid leave.",
+     "exZh": "全職員工有資格請有薪假。",
+     "col": "be eligible for / to V",
+     "kk": "[ˋɛlɪdʒəbḷ]"
+    },
+    {
+     "w": "renovation",
+     "pos": "n.",
+     "zh": "整修",
+     "ex": "The lobby is closed for renovation.",
+     "exZh": "大廳因整修而關閉。",
+     "col": "under renovation 整修中",
+     "kk": "[͵rɛnəˋveʃən]"
+    },
+    {
+     "w": "itinerary",
+     "pos": "n.",
+     "zh": "行程表",
+     "ex": "Your travel itinerary has been e-mailed to you.",
+     "exZh": "您的行程表已寄到您的信箱。",
+     "col": "a detailed itinerary 詳細行程",
+     "kk": "[aɪˋtɪnə͵rɛrɪ]"
+    },
+    {
+     "w": "comply",
+     "pos": "v.",
+     "zh": "遵守",
+     "ex": "All factories must comply with the new rules.",
+     "exZh": "所有工廠都必須遵守新規定。",
+     "col": "comply with + 規定",
+     "kk": "[kəmˋplaɪ]"
+    },
+    {
+     "w": "subsidiary",
+     "pos": "n.",
+     "zh": "子公司",
+     "ex": "The firm opened a subsidiary in Vietnam.",
+     "exZh": "這家公司在越南成立了子公司。",
+     "col": "a wholly owned subsidiary 全資子公司",
+     "kk": "[səbˋsɪdɪ͵ɛrɪ]"
+    }
+   ],
+   "passages": [
+    {
+     "id": "p1",
+     "part": 7,
+     "text": "NOTICE TO TENANTS\n\nRenovation of the lobby at Parkview Tower will begin on March 3 and is expected to last two weeks. During this period, the main entrance will be closed. Residents should use the side entrance on Elm Street. The elevators will remain in service. We apologize for any inconvenience.\n\n— Parkview Management Office"
+    }
+   ],
+   "qs": [
+    {
+     "part": 2,
+     "q": "Why was the meeting postponed?",
+     "opts": [
+      "Because the director is out of town.",
+      "At three o'clock tomorrow.",
+      "I'll post it online."
+     ],
+     "ans": 0,
+     "focus": "Why 問句回答原因",
+     "zh": "會議為什麼延期？",
+     "exp": "Why 問原因，(A) 用 Because 說明董事不在。",
+     "why": [
+      "✔ 說明原因。",
+      "✘ 回答時間，答非所問。",
+      "✘ post 與 postponed 發音相似，是典型的音近陷阱。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "The inventory of office supplies ____ checked every Monday morning.",
+     "opts": [
+      "is",
+      "are",
+      "be",
+      "being"
+     ],
+     "ans": 0,
+     "focus": "主詞在 of 前面",
+     "zh": "辦公用品的庫存每週一早上清點。",
+     "exp": "真正的主詞是 the inventory（單數），of office supplies 只是修飾語，所以用 is。",
+     "why": [
+      "✔ 單數主詞配 is。",
+      "✘ 被 supplies 誤導才會選 are。",
+      "✘ 原形 be 不能當主要動詞。",
+      "✘ 分詞不能當主要動詞。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "Each of the new employees ____ eligible for the health insurance plan after three months.",
+     "opts": [
+      "become",
+      "becomes",
+      "becoming",
+      "have become"
+     ],
+     "ans": 1,
+     "focus": "Each of + 複數名詞 → 單數動詞",
+     "zh": "每位新進員工三個月後都有資格加入健康保險方案。",
+     "exp": "主詞是 Each（每一位），視為單數，所以用 becomes。",
+     "why": [
+      "✘ 複數動詞。",
+      "✔ 單數動詞，與 Each 一致。",
+      "✘ 分詞不能當主要動詞。",
+      "✘ have 是複數形，應為 has become。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "A number of tenants ____ complained about the noise from the renovation.",
+     "opts": [
+      "has",
+      "have",
+      "is",
+      "was"
+     ],
+     "ans": 1,
+     "focus": "A number of → 複數",
+     "zh": "許多房客抱怨整修的噪音。",
+     "exp": "A number of 意思是「許多」，後面接複數名詞，動詞用複數 have。",
+     "why": [
+      "✘ 單數，混淆了 The number of。",
+      "✔ 複數，且 have complained 是現在完成式。",
+      "✘ is complained 文法錯誤，complain 不用被動。",
+      "✘ 同上，且是單數。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "All visitors must ____ with the safety regulations while inside the factory.",
+     "opts": [
+      "comply",
+      "compliance",
+      "compliant",
+      "complying"
+     ],
+     "ans": 0,
+     "focus": "must + 原形；comply with",
+     "zh": "所有訪客在工廠內都必須遵守安全規定。",
+     "exp": "must 後面接原形動詞，而且 comply with 是固定搭配。",
+     "why": [
+      "✔ 原形動詞，接在 must 後面。",
+      "✘ 名詞。",
+      "✘ 形容詞，須寫成 be compliant with。",
+      "✘ 動名詞不能接在 must 後面。"
+     ]
+    },
+    {
+     "part": 7,
+     "pid": "p1",
+     "q": "What will happen on March 3?",
+     "opts": [
+      "The elevators will be repaired.",
+      "Renovation work will start.",
+      "A new management office will open.",
+      "Rent will increase."
+     ],
+     "ans": 1,
+     "focus": "細節題：找日期",
+     "zh": "3 月 3 日會發生什麼事？",
+     "exp": "第一句提到大廳整修將在 3 月 3 日開始。",
+     "why": [
+      "✘ 電梯會照常運作。",
+      "✔ 整修開始。",
+      "✘ 沒有提到新辦公室。",
+      "✘ 沒有提到房租。"
+     ]
+    },
+    {
+     "part": 7,
+     "pid": "p1",
+     "q": "What are residents asked to do?",
+     "opts": [
+      "Use a different entrance",
+      "Avoid using the elevators",
+      "Contact the office by phone",
+      "Move out for two weeks"
+     ],
+     "ans": 0,
+     "focus": "要求題：找 should / please",
+     "zh": "住戶被要求做什麼？",
+     "exp": "文中說 Residents should use the side entrance，要改走側門。",
+     "why": [
+      "✔ 改走 Elm Street 的側門。",
+      "✘ 電梯仍可使用。",
+      "✘ 沒有要求打電話。",
+      "✘ 沒有要求搬走。"
+     ]
+    }
+   ]
+  },
+  {
+   "grammar": {
+    "tag": "present perfect vs past",
+    "title": "時態：現在完成式 vs 過去式",
+    "summary": "Part 5 的時態題多半靠句子裡的時間副詞判斷。先圈出時間線索，再選時態。",
+    "points": [
+     "過去式：明確的過去時間點，例如 yesterday、last year、in 2023、three days ago",
+     "現在完成式 have / has + p.p.：從過去持續到現在，或表示經驗、結果",
+     "since + 過去時間點；for + 一段時間 → 常配現在完成式",
+     "over the past / last + 一段時間 → 現在完成式",
+     "already、yet、so far、recently 常配現在完成式"
+    ],
+    "examples": [
+     {
+      "en": "We have worked with this supplier since 2020.",
+      "zh": "我們從 2020 年起就和這家供應商合作。（since → 完成式）"
+     },
+     {
+      "en": "The shipment arrived two days ago.",
+      "zh": "貨物兩天前到了。（ago → 過去式）"
+     }
+    ],
+    "traps": [
+     "ago 只能配過去式，不能配現在完成式。",
+     "yet 多用在否定句和疑問句；肯定句用 already。"
+    ]
+   },
+   "words": [
+    {
+     "w": "expand",
+     "pos": "v.",
+     "zh": "擴大；擴展",
+     "ex": "The company plans to expand into Japan.",
+     "exZh": "公司計畫拓展到日本市場。",
+     "col": "expand into + 市場",
+     "kk": "[ɪkˋspænd]"
+    },
+    {
+     "w": "quarterly",
+     "pos": "adj.",
+     "zh": "每季的",
+     "ex": "The quarterly report is due next week.",
+     "exZh": "季報下週要交。",
+     "col": "quarterly earnings 季度盈餘",
+     "kk": "[ˋkwɔrtɚlɪ]"
+    },
+    {
+     "w": "merger",
+     "pos": "n.",
+     "zh": "合併",
+     "ex": "The merger created the largest bank in the region.",
+     "exZh": "這次合併造就了區域內最大的銀行。",
+     "col": "merger and acquisition (M&A) 併購",
+     "kk": "[ˋmɝdʒɚ]"
+    },
+    {
+     "w": "prospective",
+     "pos": "adj.",
+     "zh": "潛在的；預期的",
+     "ex": "We sent brochures to prospective clients.",
+     "exZh": "我們寄了簡介給潛在客戶。",
+     "col": "prospective customers 潛在顧客",
+     "kk": "[prəˋspɛktɪv]"
+    },
+    {
+     "w": "budget",
+     "pos": "n.",
+     "zh": "預算",
+     "ex": "The project is over budget.",
+     "exZh": "這個專案超出預算。",
+     "col": "within / over budget 在預算內／超出預算",
+     "kk": "[ˋbʌdʒɪt]"
+    },
+    {
+     "w": "venue",
+     "pos": "n.",
+     "zh": "場地",
+     "ex": "The venue can hold 300 guests.",
+     "exZh": "這個場地可容納 300 位賓客。",
+     "col": "conference venue 會議場地",
+     "kk": "[ˋvɛnju]"
+    },
+    {
+     "w": "confirm",
+     "pos": "v.",
+     "zh": "確認",
+     "ex": "Please confirm your reservation by e-mail.",
+     "exZh": "請用電子郵件確認您的預約。",
+     "col": "confirm a reservation 確認預約",
+     "kk": "[kənˋfɝm]"
+    },
+    {
+     "w": "supervisor",
+     "pos": "n.",
+     "zh": "主管；督導",
+     "ex": "Report any problems to your supervisor.",
+     "exZh": "有任何問題請向主管報告。",
+     "col": "immediate supervisor 直屬主管",
+     "kk": "[͵supɚˋvaɪzɚ]"
+    }
+   ],
+   "passages": [
+    {
+     "id": "p1",
+     "part": 7,
+     "text": "Dear Mr. Okada,\n\nThank you for your interest in renting Harbor Hall for your company's quarterly meeting. I have confirmed that the hall is available on June 14. The rental fee is $800 for a full day, which includes projectors and microphones. Catering can be arranged for an additional charge. To reserve the date, please return the signed contract by May 30.\n\nSincerely,\nLena Wu, Events Coordinator"
+    }
+   ],
+   "qs": [
+    {
+     "part": 2,
+     "q": "Have you confirmed the venue for the year-end party?",
+     "opts": [
+      "Not yet, I'm still waiting for a reply.",
+      "It was a great party.",
+      "About two hundred guests."
+     ],
+     "ans": 0,
+     "focus": "Yes/No 問句的間接回答",
+     "zh": "你確認尾牙的場地了嗎？",
+     "exp": "(A)「還沒，我還在等回覆」間接回答了「尚未確認」。",
+     "why": [
+      "✔ Not yet 自然回答了是否確認。",
+      "✘ 用過去式評論派對，時間不對，也重複了 party。",
+      "✘ 回答人數，答非所問。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "Sales of our organic product line ____ steadily over the past five years.",
+     "opts": [
+      "grow",
+      "grew",
+      "have grown",
+      "will grow"
+     ],
+     "ans": 2,
+     "focus": "over the past + 時間 → 現在完成式",
+     "zh": "我們有機產品線的銷售在過去五年穩定成長。",
+     "exp": "over the past five years 表示從過去持續到現在，用現在完成式 have grown。",
+     "why": [
+      "✘ 現在簡單式不符合「過去五年」。",
+      "✘ 過去式無法表示延續到現在。",
+      "✔ 現在完成式。",
+      "✘ 未來式和 past 矛盾。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "The two companies ____ the merger agreement three weeks ago.",
+     "opts": [
+      "sign",
+      "signed",
+      "have signed",
+      "have been signing"
+     ],
+     "ans": 1,
+     "focus": "ago → 過去式",
+     "zh": "兩家公司三週前簽署了合併協議。",
+     "exp": "three weeks ago 是明確的過去時間，用過去式 signed。",
+     "why": [
+      "✘ 現在式。",
+      "✔ 過去式配 ago。",
+      "✘ 完成式不能和 ago 連用。",
+      "✘ 完成進行式也不能和 ago 連用。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "Ms. Patel has worked as a supervisor at the Taipei branch ____ 2021.",
+     "opts": [
+      "for",
+      "since",
+      "during",
+      "ago"
+     ],
+     "ans": 1,
+     "focus": "since + 時間點",
+     "zh": "Patel 女士從 2021 年起擔任台北分公司的主管。",
+     "exp": "2021 是一個時間點，搭配完成式要用 since。",
+     "why": [
+      "✘ for 接一段時間，例如 for three years。",
+      "✔ since + 時間點。",
+      "✘ during 表示「在…期間」，不配完成式的起點。",
+      "✘ ago 放在時間後面，而且不配完成式。"
+     ]
+    },
+    {
+     "part": 5,
+     "q": "The finance department has ____ approved the budget for next quarter.",
+     "opts": [
+      "already",
+      "yet",
+      "ago",
+      "still"
+     ],
+     "ans": 0,
+     "focus": "肯定句 has already + p.p.",
+     "zh": "財務部已經核准了下一季的預算。",
+     "exp": "肯定句的完成式用 already，放在 has 和 p.p. 中間。",
+     "why": [
+      "✔ has already approved。",
+      "✘ yet 用於否定句或疑問句，且通常放句尾。",
+      "✘ ago 不能配完成式。",
+      "✘ still 表示「仍然」，語意不通。"
+     ]
+    },
+    {
+     "part": 7,
+     "pid": "p1",
+     "q": "Why did Ms. Wu write to Mr. Okada?",
+     "opts": [
+      "To respond to a rental inquiry",
+      "To cancel a reservation",
+      "To advertise a catering service",
+      "To ask him to speak at an event"
+     ],
+     "ans": 0,
+     "focus": "目的題",
+     "zh": "Wu 女士為什麼寫信給 Okada 先生？",
+     "exp": "開頭感謝對方有意租用場地，並確認可租借日期，是在回覆租借詢問。",
+     "why": [
+      "✔ 回覆租借詢問。",
+      "✘ 沒有取消。",
+      "✘ 外燴只是附帶提到。",
+      "✘ 沒有邀請演講。"
+     ]
+    },
+    {
+     "part": 7,
+     "pid": "p1",
+     "q": "What is NOT included in the rental fee?",
+     "opts": [
+      "Use of the hall for a full day",
+      "Projectors",
+      "Microphones",
+      "Catering"
+     ],
+     "ans": 3,
+     "focus": "NOT 題：逐一刪去",
+     "zh": "租金不包含什麼？",
+     "exp": "外燴 for an additional charge（另外收費），不含在租金內。",
+     "why": [
+      "✘ 包含一整天。",
+      "✘ 包含投影機。",
+      "✘ 包含麥克風。",
+      "✔ 外燴要另外付費。"
+     ]
+    },
+    {
+     "part": 7,
+     "pid": "p1",
+     "q": "What should Mr. Okada do by May 30?",
+     "opts": [
+      "Pay the full fee",
+      "Return a signed contract",
+      "Visit the hall",
+      "Send a guest list"
+     ],
+     "ans": 1,
+     "focus": "細節題：找日期",
+     "zh": "Okada 先生在 5 月 30 日前要做什麼？",
+     "exp": "文末說 return the signed contract by May 30。",
+     "why": [
+      "✘ 沒有提到付清費用的期限。",
+      "✔ 寄回簽好的合約。",
+      "✘ 沒有提到參觀。",
+      "✘ 沒有提到賓客名單。"
+     ]
+    }
+   ]
+  }
+ ]
+}

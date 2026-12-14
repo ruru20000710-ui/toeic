@@ -1,0 +1,41 @@
+# 多益 700 衝刺 — 給 Claude 的專案說明
+
+手機優先的靜態網站，幫使用者準備多益（TOEIC L&R），目標 700 分。部署在 GitHub Pages，沒有後端、沒有建置步驟。
+
+## 檔案
+- `index.html` / `style.css` / `app.js`：整個網站（原生 JS，不用框架）。
+- `data/manifest.json`：列出題庫檔，`{"files": [...], "days": N}`。
+- `data/days-XXX-YYY.json`：題庫，每個檔案最多 30 天，每天一個物件。
+- `sw.js`：Service worker，網路優先、離線時用快取。
+- `manifest.webmanifest`、`icon*.png`、`icon.svg`：加到手機主畫面用。
+- `tools/build.py`、`tools/content/b*.py`：題庫原始內容與驗證、輸出腳本。
+
+## 每一天的資料格式
+```json
+{"n": 1,
+ "grammar": {"tag": "parts of speech", "title": "…", "summary": "…", "points": ["…"], "examples": [{"en": "…", "zh": "…"}], "traps": ["…"]},
+ "words": [{"w": "revenue", "kk": "[ˋrɛvə͵nju]", "pos": "n.", "zh": "營收", "ex": "…", "exZh": "…", "col": "…"}],
+ "passages": [{"id": "p1", "part": 7, "text": "…"}],
+ "qs": [{"id": "q1", "part": 5, "pid": "", "q": "… ____ …", "opts": ["…"], "ans": 0, "focus": "考點", "zh": "中譯", "exp": "解析", "why": ["✔ …", "✘ …"]}]}
+```
+- 每天 10 個單字、10 題：Part 2 兩題（3 個選項）、Part 5 五題、Part 6 或 Part 7 三題（共用一篇短文，`pid` 對應 `passages`）。單數天放 Part 7，雙數天放 Part 6。
+- `why` 依選項順序，每個選項一句，正確答案以 ✔ 開頭，其餘以 ✘ 開頭。
+- Part 6 短文的空格寫成 `--[1]--`、`--[2]--`、`--[3]--`，題目的 `q` 寫成 `Blank [1]`。
+- 所有中文用台灣繁體中文。KK 音標用台灣教科書格式（重音符號 ˋ ͵ 放在音節前）。
+
+## 規則
+- 單字不可以和之前任何一天重複，題目句子也不重複；`tools/build.py` 會檢查，失敗就不輸出。
+- 題目解析不要寫「(A)」這類選項字母，build 會重新排列選項位置讓答案平均分布（Part 2 除外）。
+- 進度只存在瀏覽器 localStorage（key `toeic700-site-v1`），用「進度 → 匯出／匯入備份」搬移。
+- Day 1 的日期存在使用者的資料裡，每天解鎖一天；「預習」可看之後 30 天的單字和文法，測驗到當天才開放。
+
+## 補題庫
+1. 在 `tools/content/` 新增下一批 `bNN.py`（格式照現有檔案，`DAYS` 清單）。
+2. 執行 `python tools/build.py`，通過驗證後會更新 `data/`。
+3. commit 並 push，GitHub Pages 會自動更新。
+
+## 本機預覽
+```
+python -m http.server 8000
+```
+然後開 http://localhost:8000 。
