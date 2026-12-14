@@ -43,6 +43,10 @@ const prog = n => P.prog[n] || (P.prog[n] = { answers: {}, known: [] });
 const dateOf = n => addD(P.start, n - 1);
 const todayN = () => diffD(P.start, TODAY) + 1;
 const day = n => S.bank[n - 1];
+/* study target: P.until is a date picked by the user; without it the target is the end of the bank */
+const goalN = () => P.until ? Math.max(1, diffD(P.start, P.until) + 1) : S.bank.length;
+const lackN = () => Math.max(0, goalN() - S.bank.length);
+const askText = () => { const k = lackN(), d = day(1); return `補題庫到 Day ${goalN()}（${P.until}）。目前到 Day ${S.bank.length}，還差 ${k} 天：${k * d.words.length} 個單字、${k * d.grammar.length} 個文法。`; };
 const gTitles = d => d.grammar.map(g => g.title.replace(/（.*?）/g, '').trim());
 
 /* ---------- speech ---------- */
@@ -133,7 +137,7 @@ function vToday() {
   <button class="tile" data-act="tab" data-v="grammar"><span><b>${d.grammar.length} 個文法</b><span>${esc(gTitles(d).join('／'))}</span></span><i>›</i></button>
   <button class="tile" data-act="tab" data-v="quiz"><span><b>${st.t} 題模擬題</b><span>${esc([...new Set(d.qs.map(q => 'Part ' + q.part))].join('・'))}，全部附詳解</span></span><i>›</i></button>
   <button class="tile" data-act="tab" data-v="preview"><span><b>預習明天</b><span>${unlocked() < S.bank.length ? esc(gTitles(day(unlocked() + 1)).join('／')) : '題庫已到最後一天'}</span></span><i>›</i></button></div>
-  ${left <= 7 ? `<p class="msg">題庫還剩 ${left} 天。回到 Claude 的對話說「補題庫」，就會加上下一批。</p>` : ''}</section>`;
+  ${left <= 7 && !(P.until && goalN() <= S.bank.length) ? `<p class="msg">題庫還剩 ${left} 天。回到 Claude 的對話說「補題庫」，就會加上下一批。</p>` : ''}</section>`;
 }
 
 function wordCards(words, n, known) {
@@ -207,11 +211,16 @@ function vPreview() {
     <div class="${S.hideZh ? 'hidezh' : ''}">${wordCards(d.words, n, new Set(prog(n).known))}</div>
     <p class="note">測驗題會在 ${esc(fmtD(dateOf(n)))} 當天開放。</p>`;
   }
-  const list = []; for (let n = base + 1; n <= Math.min(base + 30, S.bank.length); n++) list.push(n);
-  return `<h2 class="h2">預習未來 30 天</h2><p class="note" style="margin-top:-6px">可以先看之後每一天的單字和文法課，測驗題到當天才開放。</p>
+  const goal = goalN(), lack = lackN();
+  const list = []; for (let n = base + 1; n <= Math.min(goal, S.bank.length); n++) list.push(n);
+  return `<h2 class="h2">預習</h2><p class="note" style="margin-top:-6px">可以先看之後每一天的單字和文法課，測驗題到當天才開放。</p>
+  <section class="goal"><h3>我要準備到哪一天？</h3>
+  <div class="goalrow"><div class="field"><label for="goaln">總天數</label><input type="number" id="goaln" min="1" step="1" inputmode="numeric" value="${goal}"></div>
+  <div class="field"><label for="until">或選日期</label><input type="date" id="until" min="${esc(P.start)}" value="${esc(dateOf(goal))}"></div></div>
+  <div class="row">${P.exam && P.exam > P.start ? '<button class="btn sm alt" data-act="goalexam">到考試前一天</button>' : ''}${P.until ? '<button class="btn sm alt" data-act="goalclear">顯示全部題庫</button>' : ''}</div>
+  ${lack ? `<div class="msg"><b>題庫目前到 Day ${S.bank.length}，還差 ${lack} 天。</b><br>複製下面這句話，貼到 Claude 的對話，就會幫你補：<p id="ask">${esc(askText())}</p><button class="btn sm" data-act="copyask">複製</button></div>` : `<p class="note">題庫已經足夠，到 ${esc(fmtD(dateOf(goal)))} 共 ${goal} 天。</p>`}</section>
   ${list.length ? list.map(n => `<button class="drow" data-act="pv" data-v="${n}"><span class="dt">${esc(short(dateOf(n)))}</span><span><b>Day ${n}・${esc(gTitles(day(n)).join('／'))}</b><small>${esc(day(n).words.map(w => w.w).join('・'))}</small></span><span class="go">›</span></button>`).join('')
-    : '<p class="msg">題庫已經到最後一天了。回到 Claude 的對話說「補題庫」，就會加上下一批。</p>'}
-  ${list.length && list.length < 30 ? `<p class="note">目前題庫只排到 ${esc(fmtD(dateOf(S.bank.length)))}，之後會再補。</p>` : ''}`;
+    : '<p class="note">目前沒有可以預習的內容，把天數調多就能看到更多。</p>'}`;
 }
 
 function vReview() {
@@ -294,6 +303,12 @@ document.addEventListener('click', e => {
   else if (a === 'openv') { S.n = +b.dataset.n; S.view = b.dataset.v; S.retry = null; render(); scrollTo(0, 0); if (+b.dataset.g) $('#g' + b.dataset.g).scrollIntoView(); }
   else if (a === 'pv') { S.pv = +b.dataset.v; render(); scrollTo(0, 0); }
   else if (a === 'pvback') { S.pv = null; render(); scrollTo(0, 0); }
+  else if (a === 'goalexam') { P.until = addD(P.exam, -1); save(); render(); }
+  else if (a === 'goalclear') { delete P.until; save(); render(); }
+  else if (a === 'copyask') {
+    const done = () => { b.textContent = '已複製'; }, fail = () => { getSelection().selectAllChildren($('#ask')); b.textContent = '請長按上面文字複製'; };
+    navigator.clipboard ? navigator.clipboard.writeText(askText()).then(done, fail) : fail();
+  }
   else if (a === 'export') {
     const blob = new Blob([JSON.stringify({ app: 'toeic700', v: 1, saved: new Date().toISOString(), data: P }, null, 1)], { type: 'application/json' });
     const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = 'toeic700-backup-' + TODAY + '.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
@@ -304,6 +319,8 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.act === 'hidezh') { S.hideZh = t.checked; render(); }
   else if (t.dataset.act === 'known') { const p = prog(+t.dataset.n), k = new Set(p.known); t.checked ? k.add(t.dataset.w) : k.delete(t.dataset.w); p.known = [...k]; save(); render(); }
+  else if (t.id === 'goaln') { const k = Math.min(3650, Math.floor(+t.value)); if (k >= 1) { P.until = dateOf(k); save(); } render(); }
+  else if (t.id === 'until') { if (t.value >= P.start) { P.until = t.value; save(); } render(); }
   else if (t.id === 'exam') { P.exam = t.value; save(); render(); }
   else if (t.id === 'start' && t.value) { P.start = t.value; save(); S.n = unlocked(); render(); }
   else if (t.id === 'sd' && t.value) { S.q = t.value; S.filter = 'all'; const i = $('#sq'); if (i) i.value = t.value; drawResults(); }

@@ -114,6 +114,11 @@ main{padding-block:18px 24px}
 .bar{height:12px;background:var(--ln);border-radius:6px;overflow:hidden;flex:1}
 .bar i{display:block;height:100%;background:var(--em)}
 
+/* study target */
+.goal{border:2px solid var(--ink);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--card)}
+.goal h3{font-size:19px}
+.goalrow{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px}
+
 /* lists, search, stats */
 .search input,.field input{width:100%;min-height:50px;font-size:16px;border:2px solid var(--ink);border-radius:12px;padding:0 14px;background:var(--bg)}
 .search{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px}
