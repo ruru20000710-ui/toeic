@@ -39,6 +39,22 @@
 2. 執行 `python tools/build.py`，通過驗證後會更新 `data/`。
 3. commit 並 push，GitHub Pages 會自動更新。
 
+## 自動補題庫（雲端排程）
+- **目標天數：30**（達到後排程就不再新增；想補更多，直接改這個數字）
+- 每次執行補 2 天（6 課），一個 `bNN.py` 放 3 課（1 天），檔名接著現有最大編號。
+- 寫法、難度、解析風格照 `b06.py`～`b09.py`：Part 2 三個選項、答案位置自己輪流放（build 不會重排 Part 2）；Part 5 選項四個；短文情境要像多益（公告、電子郵件、廣告、報導）。
+- 每課的文法 `tag` 不可和之前任何一課重複；單字必須是多益常見字，不可和之前重複。
+
+### 文法主題規劃（課號：主題）
+- 43 hard / hardly、late / lately（形近副詞）；44 rise / raise、lie / lay（及物與不及物）；45 授與動詞 give / offer / send + 人 + 物
+- 46 狀態動詞不用進行式；47 used to / be used to / be accustomed to；48 複合關係詞 whoever / whatever / whenever
+- 49 關係副詞 where / when / why；50 介系詞 + which / whom；51 受詞補語 keep / find / consider + 受詞 + 形容詞
+- 52 讓步 regardless of / even though / even if；53 因果 due to / owing to / as a result of；54 目的 so that / in order to / so as to
+- 55 except / besides / apart from；56 while / during / meanwhile；57 倍數與 as…as / the same as
+- 58 多益常考片語動詞；59 否定問句與附加問句（Part 2）；60 直述句與建議句的回應（Part 2）
+- 61-90（Day 21-30）進階與綜合複習，每課一個主題，`tag` 加上 review 前綴避免重複，例如 `review: parts of speech`：
+  61 詞性綜合 62 主動詞一致進階 63 時態綜合 64 被動語態進階 65 關係代名詞進階 66 連接詞與介系詞綜合 67 不定詞與動名詞進階 68 比較級進階 69 代名詞進階 70 分詞綜合 71 介系詞片語綜合 72 假設語氣進階 73 倒裝與強調 74 名詞子句進階 75 數量詞與冠詞綜合 76 轉折副詞（Part 6） 77 Part 6 插句策略 78 Part 7 推論題 79 Part 7 同義改寫 80 Part 7 多篇閱讀與文意 81 易混淆單字（affect / effect 等） 82 商務搭配詞 83 動詞 + 介系詞進階 84 形容詞 + 介系詞 85 副詞位置 86 平行結構 87 省略與代替（so / not / do so） 88 Part 2 間接回答綜合 89 Part 5 時間管理與刪去法 90 總複習
+
 ## 本機預覽
 ```
 python -m http.server 8000
